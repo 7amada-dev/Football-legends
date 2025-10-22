@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Legends</title>
+    
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Bebas Neue for Title, Rajdhani for Names, Inter for Body -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@600;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        // Custom Tailwind Configuration (for fonts and colors)
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'title': ['Bebas Neue', 'sans-serif'],
+                        'name': ['Rajdhani', 'sans-serif'],
+                        'body': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'dark-bg': '#0d0d0d',
+                        'light-text': '#e0e0e0',
+                        'gold': '#ffd700',
+                        'accent': '#f7b32b',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom CSS for Glow Effects and Smooth Transitions */
+
+        /* Main Title Glow */
+        .title-glow {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8),
+                         0 0 25px rgba(255, 255, 255, 0.6),
+                         0 0 40px rgba(255, 255, 255, 0.4);
+        }
+        
+        /* Player Name Glow */
+        .gold-glow {
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.8),
+                         0 0 20px rgba(255, 215, 0, 0.6),
+                         0 0 30px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Fade-in Animation (as requested previously) */
+        .fade-in-text {
+            opacity: 0;
+            animation: fadeIn ease 3s forwards;
+        }
+
+        #main-header { animation-delay: 0.5s; }
+        #sub-header { animation-delay: 1.5s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Description Toggle Transition */
+        .player-description {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+        }
+
+        .player-description.active {
+            max-height: 4000px; /* Large enough value to guarantee content visibility */
+            padding-top: 1.5rem; /* pt-6 in Tailwind */
+        }
+    </style>
+</head>
+<body class="bg-[#1a1a1a] font-body text-light-text antialiased">
+
+    <header class="text-center py-24 px-4 bg-dark-bg shadow-2xl">
+        <h1 id="main-header" class="fade-in-text font-title text-6xl sm:text-7xl text-white mb-1 tracking-widest title-glow">
+            FOOTBALL LEGENDS
+        </h1>
+        <p id="sub-header" class="fade-in-text text-sm sm:text-base text-gray-400 mt-2">
+            lets talk about the importance of football in history.
+        </p>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-6 md:p-10">
+        <!-- HISTORY SECTION -->
+        <section class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-accent mb-6 mt-4">
+                what was football back when it was great?
+            </h2>
+            <p class="text-base text-gray-300 max-w-2xl mx-auto text-justify">
+                The '90s were a golden era for football, with stars like **Diego Maradona**, **Ronaldo Nazário**, **Zinedine Zidane**, **Roberto Baggio**, and **George Weah** lighting up stadiums across the globe. It was the decade when the Premier League was born in England (1992), transforming the sport into a global spectacle with flashy broadcasts and superstar branding. International tournaments like Italia ’90 and France ’98 brought unforgettable drama—think Maradona’s last World Cup, Ronaldo’s rise, and Zidane’s brilliance in the final.
+            </p>
+            <p class="italic text-lg text-gray-500 mt-10">
+                So now, lets talk about the people who made football great
+            </p>
+        </section>
+
+        <!-- LEGENDS SECTION -->
+
+        <div class="space-y-12">
+            <!-- MARADONA SECTION -->
+            <section class="legend-profile p-6 md:p-10 bg-gray-900/70 rounded-2xl shadow-2xl border-t-4 border-gold transition duration-300 hover:bg-gray-800/80">
+                
+                <h3 class="gold-text font-name text-4xl cursor-pointer transition-all duration-200 gold-glow hover:text-5xl" 
+                    data-target="maradona-desc">
+                    Diego Maradona
+                </h3>
+                
+                <!-- STATS BOXES -->
+                <div class="stats-grid grid grid-cols-3 gap-3 mt-5">
+                    <!-- Stat 1 -->
+                    <div class="stat-box bg-dark-bg p-3 sm:p-5 rounded-xl text-center border-2 border-gold/50">
+                        <p class="text-3xl font-bold text-gold">1</p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">World Cup (1986)</p>
+                    </div>
+                    <!-- Stat 2 -->
+                    <div class="stat-box bg-dark-bg p-3 sm:p-5 rounded-xl text-center border-2 border-gold/50">
+                        <p class="text-3xl font-bold text-gold">2</p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Serie A Titles (Napoli)</p>
+                    </div>
+                    <!-- Stat 3 -->
+                    <div class="stat-box bg-dark-bg p-3 sm:p-5 rounded-xl text-center border-2 border-gold/50">
+                        <p class="text-3xl font-bold text-gold">Hand of God</p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Most Famous Goal</p>
+                    </div>
+                </div>
+
+                <!-- PLAYER DESCRIPTION -->
+                <div id="maradona-desc" class="player-description">
+                    <p class="mb-4">
+                        Born in Lanús, Argentina in 1960, Maradona rose from poverty to global stardom. He played as an attacking midfielder and second striker, standing just 1.65 meters tall but commanding the pitch with unmatched flair and vision. His career spanned top clubs like Barcelona and Napoli, where he became a legend, especially in Naples, leading the team to two Serie A titles and a UEFA Cup.
+                    </p>
+                    <p class="mb-4">
+                        His most iconic chapter came during the **1986 FIFA World Cup in Mexico**. In a single match against England, he scored two of the most famous goals ever: the controversial “Hand of God” and the “Goal of the Century”, where he dribbled past five defenders and the goalkeeper to score. That tournament cemented his status as a national hero in Argentina and a global icon.
+                    </p>
+                    <p class="mb-4">
+                        Maradona’s life off the pitch was as dramatic as his play—marked by struggles with addiction, health issues, and intense media scrutiny. Despite these challenges, his passion for football never faded. He later coached Argentina’s national team and various clubs, always bringing his fiery spirit to the sidelines.
+                    </p>
+                    <p>
+                        He passed away in 2020 at age 60, leaving behind a legacy that transcends sport. As **Lionel Messi** once said, **“He’s the greatest there’s ever been.”**
+                    </p>
+                </div>
+            </section>
+
+            <!-- ZIDANE SECTION -->
+            <section class="legend-profile p-6 md:p-10 bg-gray-900/70 rounded-2xl shadow-2xl border-t-4 border-gold transition duration-300 hover:bg-gray-800/80">
+                <h3 class="gold-text font-name text-4xl cursor-pointer transition-all duration-200 gold-glow hover:text-5xl" 
+                    data-target="zidane-desc">
+                    Zinedine Zidane
+                </h3>
+
+                <!-- STATS BOXES -->
+                <div class="stats-grid grid grid-cols-3 gap-3 mt-5">
+                    <!-- Stat 1 -->
+                    <div class="stat-box bg-dark-bg p-3 sm:p-5 rounded-xl text-center border-2 border-gold/50">
+                        <p class="text-3xl font-bold text-gold">1</p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">World Cup (1998)</p>
+                    </div>
+                    <!-- Stat 2 -->
+                    <div class="stat-box bg-dark-bg p-3 sm:p-5 rounded-xl text-center border-2 border-gold/50">
+                        <p class="text-3xl font-bold text-gold">1</p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Ballon d'Or (1998)</p>
+                    </div>
+                    <!-- Stat 3 -->
+                    <div class="stat-box bg-dark-bg p-3 sm:p-5 rounded-xl text-center border-2 border-gold/50">
+                        <p class="text-3xl font-bold text-gold">3</p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">UCL Titles (Manager)</p>
+                    </div>
+                </div>
+
+                <!-- PLAYER DESCRIPTION -->
+                <div id="zidane-desc" class="player-description">
+                    <p class="mb-4">
+                        Born in Marseille, France in 1972, Zidane—nicknamed Zizou—rose from humble beginnings to become one of the most celebrated midfielders in football history. He played for Cannes, Bordeaux, Juventus, and Real Madrid, dazzling fans with his vision, passing, and sublime ball control. His signature move, the roulette turn, became iconic.
+                    </p>
+                    <p class="mb-4">
+                        Zidane’s crowning moment came in the **1998 FIFA World Cup**, where he scored two headers in the final against Brazil, leading France to its first-ever World Cup win. He followed that with victory in Euro 2000, solidifying his status as a national hero. In club football, his most famous goal was a left-footed volley in the **2002 UEFA Champions League final** for Real Madrid—a strike often hailed as one of the greatest goals in the competition’s history.
+                    </p>
+                    <p class="mb-4">
+                        After retiring in 2006—his final match marred by the infamous headbutt incident in the World Cup final—Zidane transitioned into coaching. As manager of Real Madrid, he won three consecutive Champions League titles from 2016 to 2018, a feat unmatched in modern football.
+                    </p>
+                    <p>
+                        Zidane is revered not just for his achievements, but for his calm demeanor, tactical brilliance, and ability to inspire players. Whether orchestrating play as a footballer or guiding teams from the sidelines, he remains a symbol of footballing excellence.
+                    </p>
+                </div>
+            </section>
+
+            <!-- RONALDO SECTION -->
+            <section class="legend-profile p-6 md:p-10 bg-gray-900/70 rounded-2xl shadow-2xl border-t-4 border-gold transition duration-300 hover:bg-gray-800/80">
+                <h3 class="gold-text font-name text-4xl cursor-pointer transition-all duration-200 gold-glow hover:text-5xl" 
+                    data-target="ronaldo-desc">
+                    Ronaldo Nazário
+                </h3>
+                
+                <!-- STATS BOXES -->
+                <div class="stats-grid grid grid-cols-3 gap-3 mt-5">
+                    <!-- Stat 1 -->
+                    <div class="stat-box bg-dark-bg p-3 sm:p-5 rounded-xl text-center border-2 border-gold/50">
+                        <p class="text-3xl font-bold text-gold">2</p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">World Cups (1994, 2002)</p>
+                    </div>
+                    <!-- Stat 2 -->
+                    <div class="stat-box bg-dark-bg p-3 sm:p-5 rounded-xl text-center border-2 border-gold/50">
+                        <p class="text-3xl font-bold text-gold">2</p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Ballon d'Or Wins</p>
+                    </div>
+                    <!-- Stat 3 -->
+                    <div class="stat-box bg-dark-bg p-3 sm:p-5 rounded-xl text-center border-2 border-gold/50">
+                        <p class="text-3xl font-bold text-gold">400+</p>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Career Goals</p>
+                    </div>
+                </div>
+
+                <!-- PLAYER DESCRIPTION -->
+                <div id="ronaldo-desc" class="player-description">
+                    <p class="mb-4">
+                        Born in Rio de Janeiro, Brazil in 1976, Ronaldo burst onto the scene as a teenager with Cruzeiro, then dazzled at PSV Eindhoven, Barcelona, Inter Milan, and Real Madrid. His style was revolutionary—he combined raw athleticism with technical brilliance, often gliding past defenders like they weren’t even there. By age 21, he had already won two FIFA World Player of the Year awards.
+                    </p>
+                    <p class="mb-4">
+                        His career was plagued by serious knee injuries, but he staged one of the greatest comebacks in sports history. At the **2002 FIFA World Cup**, Ronaldo led Brazil to victory, scoring eight goals, including two in the final against Germany. That performance earned him his third FIFA World Player of the Year title and cemented his legacy.
+                    </p>
+                    <p>
+                        Ronaldo’s stats are staggering: over **400 career goals**, **two Ballon d’Or wins**, and a place in the **FIFA 100** list of greatest living players. Off the pitch, he’s remained influential—owning clubs, promoting football, and inspiring generations of strikers.
+                    </p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-dark-bg p-6 mt-16 text-center relative shadow-inner">
+        <p class="text-sm sm:text-base text-gray-300">
+            Thank you for reading this article about some of the greatest footballers ever. well, good day!
+        </p>
+        <p class="absolute bottom-2 right-4 text-xs text-gray-500">
+            Made by **Mohamed Tamer**, coded with gemini, information from bing.
+        </p>
+    </footer>
+
+    <script>
+        // JavaScript for Toggling Player Descriptions
+        window.onload = function() {
+            // Select all player name elements
+            const legendNames = document.querySelectorAll('.gold-text');
+
+            legendNames.forEach(nameElement => {
+                // Use a single click/tap listener for interaction
+                nameElement.addEventListener('click', () => {
+                    const targetId = nameElement.getAttribute('data-target');
+                    const descriptionElement = document.getElementById(targetId);
+
+                    if (descriptionElement) {
+                        // Toggle the 'active' class to show/hide the description
+                        descriptionElement.classList.toggle('active');
+                    }
+                });
+
+                // The hover effect (font size change) is handled purely by CSS: 
+                // .gold-text:hover { font-size: ... }
+            });
+        };
+    </script>
+
+</body>
+</html>
